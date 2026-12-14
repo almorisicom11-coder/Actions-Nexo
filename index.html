@@ -1111,5 +1111,18 @@
             }[m]));
         }
     </script>
+<script>
+  fetch('/rates.json')
+    .then(res => res.json())
+    .then(data => {
+      const rates = data.conversion_rates;
+      console.log('تم تحميل أسعار العملات:', rates);
+      const el = document.getElementById('sar-rate');
+      if (el && rates.SAR) {
+        el.textContent = rates.SAR;
+      }
+    })
+    .catch(err => console.error('خطأ في قراءة الأسعار:', err));
+</script>
 
 </body></html>
