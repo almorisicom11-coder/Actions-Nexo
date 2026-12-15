@@ -667,7 +667,7 @@
             profile: JSON.parse(localStorage.getItem('nexo_portfolio_profile')) || {
                 name: 'Nexo | نيكسو',
                 role: 'تطوير تطبيقات الويب والتجارة الرقمية',
-                email: 'contact@nexo-store.com'
+                email: 'plusultra036@gmail.com'
             },
             activeCategory: 'all',
             searchQuery: ''
@@ -758,9 +758,9 @@
                             <button onclick="openProjectDetails(${project.id})" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-blue-600 dark:hover:bg-blue-600 text-white text-xs font-bold transition text-center">
                                 تفاصيل المشروع
                             </button>
-                            <a href="${escapeHTML(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl ${isFeatured ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50'} text-xs font-extrabold transition" title="زيارة الرابط المباشر">
+                            ${project.featured || !project.demoUrl.includes("nexo-store") ? `<a href="${escapeHTML(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl ${isFeatured ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50'} text-xs font-extrabold transition" title="زيارة الرابط المباشر">
                                 ${isFeatured ? 'زيارة المتجر ↗' : 'معاينة ↗'}
-                            </a>
+                            </a>` : ""}
                         </div>
                     </div>
                 </article>
@@ -815,9 +815,9 @@
                     <div class="flex flex-wrap gap-1.5">
                         ${project.tech.map(t => `<span class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${escapeHTML(t)}</span>`).join('')}
                     </div>
-                    <a href="${escapeHTML(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold transition shadow-lg shadow-blue-600/20">
+                    ${project.featured || !project.demoUrl.includes("nexo-store") ? `<a href="${escapeHTML(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold transition shadow-lg shadow-blue-600/20">
                         فتح الرابط المباشر ↗
-                    </a>
+                    </a>` : ""}
                 </div>
             `;
             openModal('projectDetailModal');
@@ -1014,7 +1014,7 @@
             state.profile = {
                 name: document.getElementById('profName').value.trim() || 'Nexo | نيكسو',
                 role: document.getElementById('profRole').value.trim() || 'تطوير تطبيقات الويب والتجارة الرقمية',
-                email: document.getElementById('profEmail').value.trim() || 'contact@nexo-store.com'
+                email: document.getElementById('profEmail').value.trim() || 'plusultra036@gmail.com'
             };
             localStorage.setItem('nexo_portfolio_profile', JSON.stringify(state.profile));
             applyProfileData();
@@ -1078,8 +1078,10 @@
 
         function handleContactSubmit(e) {
             e.preventDefault();
-            closeModal('policyModal');
-            showToast('✅ تم استلام رسالتك بنجاح! سيتواصل معك فريق Nexo قريباً.');
+            const [name, mail] = e.target.querySelectorAll('input');
+            const text = e.target.querySelector('textarea').value;
+            location.href = `mailto:${state.profile.email}?subject=${encodeURIComponent('رسالة من ' + name.value)}&body=${encodeURIComponent(text + '\n\n' + mail.value)}`;
+            showToast('أكمل الإرسال من تطبيق البريد');
         }
 
         // 12. أدوات مساعدة للنوافذ والإشعارات
