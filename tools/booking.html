@@ -1,0 +1,17 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حجز موعد</title><link rel="stylesheet" href="app.css">
+<a href="../">← المعرض</a><h1>📅 حجز موعد</h1>
+<form id="f"><input id="n" placeholder="الاسم" required><input id="p" type="tel" placeholder="رقم الهاتف" required><select id="s"><option>استشارة</option><option>تصميم موقع</option><option>دعم فني</option></select><label>اليوم<input id="d" type="date" required></label><label>الوقت<select id="t" required></select></label><button>أرسل طلب الحجز</button></form>
+<p>نسخة تجريبية: يتأكد الحجز بعد ردّنا على رسالتك.</p><div id="list"></div>
+<script>
+const $=id=>document.getElementById(id),key='nexo_bookings';
+let all=JSON.parse(localStorage.getItem(key)||'[]');
+$('d').min=new Date().toLocaleDateString('en-CA');
+function draw(){
+ $('t').replaceChildren(...['09:00','10:00','11:00','14:00','15:00','16:00'].filter(t=>!all.some(b=>b.d===$('d').value&&b.t===t)).map(t=>new Option(t)));
+ $('list').replaceChildren(...all.map((b,i)=>{const e=document.createElement('div');e.className='box';e.textContent=`${b.d} ${b.t} - ${b.s}`;const x=document.createElement('button');x.textContent='حذف من هذا الجهاز';x.onclick=()=>{all.splice(i,1);save()};e.append(x);return e}));
+}
+function save(){localStorage.setItem(key,JSON.stringify(all));draw()}
+$('d').onchange=draw;
+$('f').onsubmit=e=>{e.preventDefault();const b={d:$('d').value,t:$('t').value,s:$('s').value};const text=`الاسم: ${$('n').value}\nالهاتف: ${$('p').value}\n${b.s}\n${b.d} ${b.t}`;all.push(b);save();location.href='mailto:plusultra036@gmail.com?subject='+encodeURIComponent('طلب حجز')+'&body='+encodeURIComponent(text)};
+draw();
+</script></html>

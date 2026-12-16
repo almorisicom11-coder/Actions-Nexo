@@ -1,0 +1,13 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الفواتير والحسابات</title><link rel="stylesheet" href="app.css">
+<a class="no-print" href="../">← المعرض</a><h1>📊 فاتورة</h1>
+<input id="who" placeholder="اسم العميل"><textarea id="items" rows="4" placeholder="صنف في كل سطر: الاسم, الكمية, السعر"></textarea><label>الخصم %<input id="d" type="number" value="0"></label><label>الضريبة %<input id="x" type="number" value="0"></label><div class="box" id="o"></div>
+<div class="no-print"><button onclick="print()">طباعة أو حفظ PDF</button><button onclick="add(total)">سجّل الفاتورة كإيراد</button><h2>الإيرادات والمصروفات</h2><input id="e" type="number" min="0" placeholder="مبلغ المصروف"><button onclick="add(-Math.abs(+v('e')))">سجّل المصروف</button><div class="box" id="sum"></div><button onclick="if(confirm('مسح السجل؟')){log=[];add(0)}">مسح السجل</button></div>
+<script>
+const $=id=>document.getElementById(id),v=id=>$(id).value;
+let total=0,log=JSON.parse(localStorage.getItem('nexo_ledger')||'[]');
+function calc(){let sub=0;const lines=v('items').split('\n').filter(l=>l.trim()).map(l=>{const [n,q,p]=l.split(/[,،]/),a=(+q||0)*(+p||0);sub+=a;return `${n}: ${a.toFixed(2)}`});
+ total=sub*(1-(+v('d')||0)/100)*(1+(+v('x')||0)/100);
+ $('o').textContent=[v('who'),...lines,`المجموع: ${sub.toFixed(2)}`,`الإجمالي: ${total.toFixed(2)}`].join('\n')}
+function add(n){if(n)log.push(n);localStorage.setItem('nexo_ledger',JSON.stringify(log));const s=f=>log.filter(f).reduce((a,b)=>a+b,0);$('sum').textContent=`الإيرادات: ${s(n=>n>0).toFixed(2)}\nالمصروفات: ${(-s(n=>n<0)).toFixed(2)}\nالصافي: ${s(()=>true).toFixed(2)}`}
+oninput=calc;calc();add(0);
+</script></html>

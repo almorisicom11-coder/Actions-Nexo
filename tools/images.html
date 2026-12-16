@@ -1,0 +1,11 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ضغط الصور</title><link rel="stylesheet" href="app.css">
+<a href="../">← المعرض</a><h1>🖼️ ضغط الصور إلى WebP</h1><p>الصور تبقى في جهازك ولا تُرفع.</p>
+<label>الجودة<input id="q" type="range" min="0.3" max="1" step="0.05" value="0.8"></label><input id="f" type="file" accept="image/*" multiple><div id="o"></div>
+<script>
+const $=id=>document.getElementById(id);
+$('f').onchange=async()=>{$('o').replaceChildren();for(const file of $('f').files){const box=document.createElement('div');box.className='box';$('o').append(box);
+ try{const img=await createImageBitmap(file),c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);
+ const blob=await new Promise(r=>c.toBlob(r,'image/webp',+$('q').value));if(blob?.type!=='image/webp')throw 0;
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name.replace(/\.\w+$/,'')+'.webp';a.textContent='تنزيل '+a.download;
+ box.append(`${Math.round(file.size/1024)}KB ← ${Math.round(blob.size/1024)}KB `,a)}catch{box.textContent='تعذر تحويل '+file.name}}};
+</script></html>

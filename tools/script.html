@@ -1,0 +1,9 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>صانع السكريبتات</title><link rel="stylesheet" href="app.css">
+<a href="../">← المعرض</a><h1>🎬 صانع سكريبت الفيديو القصير</h1>
+<form id="f"><input id="p" placeholder="المنتج أو الخدمة" required><input id="a" placeholder="لمن؟ مثال: أصحاب المطاعم" required><input id="b" placeholder="الفائدة الأهم" required><input id="c" placeholder="المطلوب من المشاهد" value="راسلنا على واتساب" required><button>اكتب ثلاثة نصوص</button></form><div id="o"></div>
+<script>
+const v=id=>document.getElementById(id).value.trim();
+document.getElementById('f').onsubmit=e=>{e.preventDefault();
+ const hooks=[`إلى ${v('a')}: هل جربتم ${v('p')}؟`,`قبل أن تدفع على أي بديل، شاهد ${v('p')}.`,`ثلاث ثوانٍ تكفي لتعرف لماذا ${v('p')}.`];
+ document.getElementById('o').replaceChildren(...hooks.map(h=>{const t=`${h}\n${v('b')}.\n${v('c')}.`,d=document.createElement('div'),x=document.createElement('button');d.className='box';d.textContent=`${t}\n\nمدة القراءة التقريبية: ${Math.ceil(t.split(/\s+/).length/2.3)} ثانية`;x.textContent='نسخ';x.onclick=()=>navigator.clipboard.writeText(t).then(()=>x.textContent='تم النسخ');d.append(x);return d}))};
+</script></html>

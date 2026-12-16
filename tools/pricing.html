@@ -1,0 +1,12 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حاسبة التسعير</title><link rel="stylesheet" href="app.css">
+<a href="../">← المعرض</a><h1>💰 حاسبة الأرباح والتسعير</h1>
+<label>تكلفة المنتج<input id="c" type="number" min="0"></label><label>الشحن<input id="s" type="number" min="0"></label><label>التسويق لكل قطعة<input id="m" type="number" min="0"></label><label>عمولة الدفع %<input id="f" type="number" min="0" value="0"></label><label>هامش الربح المطلوب %<input id="r" type="number" min="0" value="30"></label><div class="box" id="o"></div>
+<script>
+const v=id=>Math.max(0,+document.getElementById(id).value||0);
+function calc(){const cost=v('c')+v('s')+v('m'),rest=1-(v('f')+v('r'))/100,o=document.getElementById('o');
+ if(!cost){o.textContent='أدخل التكاليف.';return}
+ if(rest<=0){o.textContent='العمولة والهامش يجب أن يكونا أقل من 100%.';return}
+ const price=cost/rest,profit=price*v('r')/100;
+ o.textContent=`سعر البيع: ${price.toFixed(2)}\nصافي الربح: ${profit.toFixed(2)}\nالعائد على التكلفة: ${(profit/cost*100).toFixed(1)}%`}
+oninput=calc;calc();
+</script></html>
