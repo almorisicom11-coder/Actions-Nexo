@@ -1,9 +1,9 @@
 mkdir -p img
-dl() { curl -fsSL -o "img/$1.png" "https://design.canva.ai/$2" && echo "ok $1" || echo "FAILED $1"; }
-dl t1 lUOECOOCM8NbnOp
-dl t2 QfsbFQqF9O3CnzB
-dl t3 SYPy5OZvR_DeVYM
-dl t4 OjDsPdSQ1HaASdC
-dl t5 OgvlKOiy2kePggq
-dl t6 5bcpMT6g4F8RzuK
-dl t7 HSwHEMQH53kLzyo
+dl() { curl -fsSL -o "img/$1.png" "$2" && echo "ok $1" || echo "FAILED $1"; }
+dl t1 "https://export-download.canva.com/KhU1M/DAHd7jKhU1M/-1/0/0001-9149588438294730821.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261219%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261219T155210Z&X-Amz-Expires=24808&X-Amz-Signature=f0a9d501a86a90f9d0266760d85820d7fae047679262f47215c1417939e6a6a1&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Sat%2C%2019%20Dec%202026%2022%3A45%3A38%20GMT"
+dl t2 "https://export-download.canva.com/VzGT0/DAHd75VzGT0/-1/0/0001-490292255658322428.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261219%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261219T083756Z&X-Amz-Expires=49715&X-Amz-Signature=84a8a6c77b83935a0712b3e24c47b8b36db98ce45d4f85d4d2aaa3ad6d17331e&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Sat%2C%2019%20Dec%202026%2022%3A26%3A31%20GMT"
+dl t3 "https://export-download.canva.com/vYbyM/DAHd7uvYbyM/-1/0/0001-3096750538961186413.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261219%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261219T091212Z&X-Amz-Expires=48616&X-Amz-Signature=7249dde433778e1177786ffbf1723d52639777c763ae8ad87c8a0bc3de731436&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Sat%2C%2019%20Dec%202026%2022%3A42%3A28%20GMT"
+dl t4 "https://export-download.canva.com/x1ruc/DAHd70x1ruc/-1/0/0001-5015283981371722871.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261218%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261218T225631Z&X-Amz-Expires=86667&X-Amz-Signature=dc27e48a6e471b7c95ea6b14b79b1ceb7a4ac70e9c1c4f737f66b89159b5510d&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Sat%2C%2019%20Dec%202026%2023%3A00%3A58%20GMT"
+dl t5 "https://export-download.canva.com/fRIw4/DAHd7qfRIw4/-1/0/0001-4741690304564753520.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261218%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261218T225228Z&X-Amz-Expires=86730&X-Amz-Signature=6601ebd32ac6e453d978ef25f2fdbe1142e2f311b0f053607e56d1b0f448cb6a&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Sat%2C%2019%20Dec%202026%2022%3A57%3A58%20GMT"
+dl t6 "https://export-download.canva.com/UznJI/DAHd7gUznJI/-1/0/0001-4117941754528786296.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261219%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261219T032725Z&X-Amz-Expires=71272&X-Amz-Signature=617e60fe90fcbe3539543ea5b39aa5a3eaeefce684616bd5f4f0144a45d23893&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Sat%2C%2019%20Dec%202026%2023%3A15%3A17%20GMT"
+dl t7 "https://export-download.canva.com/stQb0/DAHd76stQb0/-1/0/0001-5117740875010819910.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261219%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261219T201343Z&X-Amz-Expires=9992&X-Amz-Signature=0e890dc070e5d9245252ba2a7a4342c13ec7aed11ebc1ea782b3cd46ea3e5c3c&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Sat%2C%2019%20Dec%202026%2023%3A00%3A15%20GMT"
