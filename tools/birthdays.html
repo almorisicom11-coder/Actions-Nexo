@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أعياد الميلاد والمناسبات | Nexo</title><link rel="stylesheet" href="nexo-tools.css">
+<style>.kv{display:flex;gap:8px;align-items:center;justify-content:space-between}</style></head>
+<body><div class="wrap"><a class="back" href="../">← المعرض</a><h1>🎁 أعياد الميلاد والمناسبات</h1>
+<div class="card"><label for="n">الاسم أو المناسبة</label><input id="n" maxlength="40"><label for="d">التاريخ</label><input id="d" type="date"><p></p><button id="add">أضف</button></div>
+<p class="mut" id="e" role="status"></p><div id="list"></div>
+<p class="mut">تُحفظ البيانات في متصفحك فقط على هذا الجهاز.</p></div>
+<script>
+var $=function(i){return document.getElementById(i)},KEY='nexo_bdays_v1',L=[];
+try{L=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(L))L=[]}catch(x){L=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(L))}catch(x){$('e').textContent='تعذّر الحفظ.'}}
+function info(x){var b=new Date(x.d+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);if(isNaN(b))return null;var n=new Date(t.getFullYear(),b.getMonth(),b.getDate());if(n<t)n.setFullYear(t.getFullYear()+1);return{left:Math.round((n-t)/864e5),age:n.getFullYear()-b.getFullYear()}}
+function draw(){var box=$('list');box.innerHTML='';
+ L.map(function(x){return{x:x,i:info(x)}}).filter(function(o){return o.i&&typeof o.x.n==='string'}).sort(function(a,b){return a.i.left-b.i.left}).forEach(function(o){
+  var c=document.createElement('div');c.className='card kv';
+  var t=document.createElement('div');var s=document.createElement('b');s.textContent=o.x.n;var m=document.createElement('div');m.className='mut';
+  m.textContent=o.i.left===0?'اليوم 🎉 (السنة '+o.i.age+')':'بعد '+o.i.left+' يوم (السنة '+o.i.age+')';t.append(s,m);
+  var d=document.createElement('button');d.className='alt';d.textContent='حذف';d.onclick=function(){L=L.filter(function(y){return y.id!==o.x.id});save();draw()};
+  c.append(t,d);box.appendChild(c)});
+ if(!box.children.length)box.innerHTML='<p class="mut">لم تُضف مناسبات بعد.</p>'}
+$('add').onclick=function(){var n=$('n').value.trim(),d=$('d').value;
+ if(!n||!d){$('e').textContent='اكتب الاسم واختر التاريخ.';return}
+ if(new Date(d+'T00:00:00')>new Date()){$('e').textContent='اختر تاريخًا سابقًا أو اليوم.';return}
+ L.push({id:Date.now(),n:n,d:d});save();$('n').value='';$('d').value='';$('e').textContent='';draw()};
+draw();
+</script></body></html>

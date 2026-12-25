@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>رافع الملفات | Nexo</title><link rel="stylesheet" href="nexo-tools.css">
+<style>.drop{display:block;border:2px dashed var(--acc);border-radius:14px;padding:28px 12px;text-align:center;cursor:pointer}.drop.on{background:var(--card)}.drop input{display:none}.it{display:flex;gap:10px;align-items:center}.it img{width:48px;height:48px;object-fit:cover;border-radius:8px}.it .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style></head>
+<body><div class="wrap"><a class="back" href="../">← المعرض</a><h1>📤 رافع الملفات</h1>
+<label class="drop" id="dz" for="f"><div class="big">اسحب الملفات هنا أو اضغط للاختيار</div><div class="mut">صور (PNG, JPG, GIF, WebP) وPDF ونص، حتى 5 ميجابايت للملف</div><input id="f" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,text/plain"></label>
+<p class="mut" id="e" role="status"></p><div id="list"></div><p class="mut" id="t"></p>
+<p class="mut">هذه الأداة تتحقق من الملفات وتعاينها داخل متصفحك فقط، ولا تُرسل أي ملف إلى خادم.</p></div>
+<script>
+var $=function(i){return document.getElementById(i)},files=[],MAX=5*1024*1024,OK=/^(image\/(png|jpeg|gif|webp)|application\/pdf|text\/plain)$/;
+function kb(n){return n<1048576?(n/1024).toFixed(1)+' ك.ب':(n/1048576).toFixed(2)+' م.ب'}
+function add(list){var bad=[];Array.prototype.forEach.call(list,function(f){
+ if(!OK.test(f.type)){bad.push(f.name+': نوع غير مدعوم');return}
+ if(f.size>MAX){bad.push(f.name+': أكبر من 5 م.ب');return}
+ files.push({f:f,u:f.type.indexOf('image/')===0?URL.createObjectURL(f):null})});
+ $('e').textContent=bad.join(' — ');render()}
+function render(){var box=$('list'),tot=0;box.innerHTML='';
+ files.forEach(function(x,i){tot+=x.f.size;
+  var c=document.createElement('div');c.className='card it';
+  if(x.u){var im=document.createElement('img');im.src=x.u;im.alt=x.f.name;c.appendChild(im)}
+  var n=document.createElement('div');n.className='n';n.textContent=x.f.name+' · '+kb(x.f.size);
+  var d=document.createElement('button');d.className='alt';d.textContent='إزالة';
+  d.onclick=function(){if(x.u)URL.revokeObjectURL(x.u);files.splice(i,1);render()};
+  c.append(n,d);box.appendChild(c)});
+ $('t').textContent=files.length?files.length+' ملف، الإجمالي '+kb(tot):''}
+$('f').onchange=function(){add(this.files);this.value=''};
+var dz=$('dz');
+['dragenter','dragover'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.add('on')})});
+['dragleave','drop'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.remove('on')})});
+dz.addEventListener('drop',function(e){add(e.dataTransfer.files)});
+</script></body></html>

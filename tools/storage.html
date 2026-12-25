@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مدير التخزين المحلي | Nexo</title><link rel="stylesheet" href="nexo-tools.css">
+<style>.row2{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.kv{display:flex;gap:8px;align-items:center;justify-content:space-between}.kv .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style></head>
+<body><div class="wrap"><a class="back" href="../">← المعرض</a><h1>🗄️ مدير التخزين المحلي</h1>
+<div class="card"><label for="k">المفتاح</label><input id="k" maxlength="40"><label for="v">القيمة</label><input id="v" maxlength="2000"><div class="row2"><button id="add">حفظ</button><button id="ex" class="alt">تصدير JSON</button><label class="alt" style="display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:700">استيراد JSON<input id="im" type="file" accept="application/json" hidden></label><button id="cl" class="alt">مسح الكل</button></div></div>
+<p class="mut" id="e" role="status"></p><div id="list"></div>
+<p class="mut">تعمل الأداة على بياناتها فقط (المفاتيح التي تضيفها هنا) داخل متصفحك.</p></div>
+<script>
+var $=function(i){return document.getElementById(i)},P='nexo_kv:',KR=/^[\w\u0600-\u06FF .-]{1,40}$/,armed=false;
+function all(){var r=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(P)===0)r.push([k.slice(P.length),localStorage.getItem(k)])}}catch(x){}return r.sort()}
+function put(k,v){if(!KR.test(k)||typeof v!=='string'||v.length>2000)return false;try{localStorage.setItem(P+k,v);return true}catch(x){return false}}
+function draw(){var b=$('list');b.innerHTML='';var a=all();
+ a.forEach(function(p){var c=document.createElement('div');c.className='card kv';
+  var t=document.createElement('div');t.className='v';var s=document.createElement('b');s.textContent=p[0];t.append(s,document.createTextNode(': '+p[1]));
+  var ed=document.createElement('button');ed.className='alt';ed.textContent='تعديل';ed.onclick=function(){$('k').value=p[0];$('v').value=p[1]};
+  var d=document.createElement('button');d.className='alt';d.textContent='حذف';d.onclick=function(){try{localStorage.removeItem(P+p[0])}catch(x){}draw()};
+  c.append(t,ed,d);b.appendChild(c)});
+ if(!a.length)b.innerHTML='<p class="mut">لا توجد بيانات محفوظة.</p>'}
+$('add').onclick=function(){var k=$('k').value.trim();if(!put(k,$('v').value)){$('e').textContent='مفتاح غير صالح (حروف وأرقام ومسافات، حتى 40) أو تعذّر الحفظ.';return}$('e').textContent='تم الحفظ.';$('k').value='';$('v').value='';draw()};
+$('ex').onclick=function(){var o={};all().forEach(function(p){o[p[0]]=p[1]});var b=new Blob([JSON.stringify(o,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nexo-storage.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+$('im').onchange=function(){var f=this.files[0];if(!f)return;if(f.size>1e6){$('e').textContent='الملف كبير.';return}var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result),n=0;Object.keys(o).slice(0,100).forEach(function(k){if(put(k,o[k]))n++});$('e').textContent='تم استيراد '+n+' عنصر.';draw()}catch(x){$('e').textContent='ملف JSON غير صالح.'}};r.readAsText(f);this.value=''};
+$('cl').onclick=function(){if(!armed){armed=true;this.textContent='اضغط مرة أخرى للتأكيد';return}armed=false;this.textContent='مسح الكل';all().forEach(function(p){try{localStorage.removeItem(P+p[0])}catch(x){}});draw()};
+draw();
+</script></body></html>

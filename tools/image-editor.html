@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>محرر الصور | Nexo</title><link rel="stylesheet" href="nexo-tools.css">
+<style>canvas{max-width:100%;border-radius:12px;display:none;margin:12px 0;background:var(--card)}.r{margin:10px 0}.r label{display:flex;justify-content:space-between}input[type=range]{padding:0}.row2{display:flex;gap:8px;flex-wrap:wrap}</style></head>
+<body><div class="wrap"><a class="back" href="../">← المعرض</a><h1>🖼️ محرر الصور</h1>
+<div class="card"><label for="f">اختر صورة (حتى 15 ميجابايت)</label><input id="f" type="file" accept="image/*"></div>
+<p class="mut" id="e" role="status"></p><canvas id="cv"></canvas>
+<div class="card" id="ctl">
+<div class="r"><label for="b">السطوع <span id="bv">100</span>%</label><input id="b" type="range" min="50" max="150" value="100"></div>
+<div class="r"><label for="c">التباين <span id="cvv">100</span>%</label><input id="c" type="range" min="50" max="150" value="100"></div>
+<div class="r"><label for="s">التشبع <span id="sv">100</span>%</label><input id="s" type="range" min="0" max="200" value="100"></div>
+<div class="r"><label for="g">رمادي <span id="gv">0</span>%</label><input id="g" type="range" min="0" max="100" value="0"></div>
+<div class="row2"><button id="rot" class="alt">تدوير ↻</button><button id="fl" class="alt">قلب أفقي</button><button id="rs" class="alt">إعادة الضبط</button><button id="dl">تنزيل PNG</button></div></div>
+<p class="mut">تتم المعالجة داخل متصفحك ولا تُرفع صورتك إلى أي خادم.</p></div>
+<script>
+var $=function(i){return document.getElementById(i)},img=null,rot=0,fl=false;
+function draw(){if(!img)return;
+ var k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*k),h=Math.round(img.naturalHeight*k),cv=$('cv'),x=cv.getContext('2d'),sw=rot%180!==0;
+ cv.width=sw?h:w;cv.height=sw?w:h;cv.style.display='block';
+ x.filter='brightness('+$('b').value+'%) contrast('+$('c').value+'%) saturate('+$('s').value+'%) grayscale('+$('g').value+'%)';
+ x.save();x.translate(cv.width/2,cv.height/2);x.rotate(rot*Math.PI/180);x.scale(fl?-1:1,1);x.drawImage(img,-w/2,-h/2,w,h);x.restore()}
+function labels(){$('bv').textContent=$('b').value;$('cvv').textContent=$('c').value;$('sv').textContent=$('s').value;$('gv').textContent=$('g').value}
+function reset(){$('b').value=100;$('c').value=100;$('s').value=100;$('g').value=0;rot=0;fl=false;labels();draw()}
+['b','c','s','g'].forEach(function(i){$(i).oninput=function(){labels();draw()}});
+$('f').onchange=function(){var f=this.files[0];if(!f)return;$('e').textContent='';
+ if(!/^image\//.test(f.type)||f.size>15e6){$('e').textContent='اختر ملف صورة لا يتجاوز 15 ميجابايت.';return}
+ var im=new Image(),u=URL.createObjectURL(f);
+ im.onload=function(){img=im;reset();URL.revokeObjectURL(u)};
+ im.onerror=function(){$('e').textContent='تعذّر فتح هذه الصورة.';URL.revokeObjectURL(u)};im.src=u};
+$('rot').onclick=function(){rot=(rot+90)%360;draw()};
+$('fl').onclick=function(){fl=!fl;draw()};
+$('rs').onclick=reset;
+$('dl').onclick=function(){if(!img){$('e').textContent='افتح صورة أولًا.';return}
+ $('cv').toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nexo-edit.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)})};
+</script></body></html>

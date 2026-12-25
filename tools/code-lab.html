@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code Lab | Nexo</title><link rel="stylesheet" href="nexo-tools.css">
+<style>textarea{width:100%;font:14px/1.5 ui-monospace,Menlo,monospace;direction:ltr;text-align:left;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:110px}iframe{width:100%;height:260px;border:1px solid var(--line);border-radius:12px;background:#fff}.row2{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}</style></head>
+<body><div class="wrap"><a class="back" href="../">← المعرض</a><h1>💻 Code Lab</h1>
+<p class="mut">اكتب HTML وCSS وJavaScript وشاهد النتيجة فورًا. يعمل الكود في إطار معزول.</p>
+<label for="h">HTML</label><textarea id="h" spellcheck="false"></textarea>
+<label for="c">CSS</label><textarea id="c" spellcheck="false"></textarea>
+<label for="j">JavaScript</label><textarea id="j" spellcheck="false"></textarea>
+<div class="row2"><button id="run">تشغيل ▶</button><button id="sv" class="alt">حفظ في المتصفح</button><button id="rs" class="alt">مثال جاهز</button></div>
+<p class="mut" id="e" role="status"></p>
+<iframe id="fr" sandbox="allow-scripts" title="النتيجة"></iframe></div>
+<script>
+var $=function(i){return document.getElementById(i)},KEY='nexo_codelab_v1';
+var D={h:'<h1>مرحبًا بك</h1>\n<button id="b">اضغط هنا</button>',c:'body{font-family:sans-serif;text-align:center;padding:24px}\nh1{color:#2A2D7C}',j:'document.getElementById("b").onclick=function(){\n  document.querySelector("h1").textContent="تم التغيير!";\n};'};
+function setAll(o){$('h').value=o.h;$('c').value=o.c;$('j').value=o.j}
+function run(){var doc='<!doctype html><meta charset="utf-8"><style>'+$('c').value.replace(/<\/style/gi,'')+'</style>'+$('h').value+'<script>'+$('j').value.replace(/<\/script/gi,'<\\/script')+'<\/script>';$('fr').srcdoc=doc}
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');setAll(s&&typeof s.h==='string'&&typeof s.c==='string'&&typeof s.j==='string'?s:D)}catch(x){setAll(D)}
+$('run').onclick=run;
+$('rs').onclick=function(){setAll(D);run()};
+$('sv').onclick=function(){try{localStorage.setItem(KEY,JSON.stringify({h:$('h').value,c:$('c').value,j:$('j').value}));$('e').textContent='تم الحفظ في هذا المتصفح.'}catch(x){$('e').textContent='تعذّر الحفظ.'}};
+run();
+</script></body></html>
