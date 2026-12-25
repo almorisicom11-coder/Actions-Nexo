@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة الروابط | Nexo</title><link rel="stylesheet" href="nexo-tools.css"></head>
+<body><div class="wrap"><a class="back" href="../">← المعرض</a><h1>🔖 إدارة الروابط</h1>
+<div class="card"><label for="t">العنوان</label><input id="t" maxlength="80"><label for="u">الرابط</label><input id="u" inputmode="url" dir="ltr" placeholder="example.com"><p></p><button id="add">احفظ الرابط</button></div>
+<input id="q" placeholder="ابحث في روابطك" aria-label="بحث"><p id="e" class="mut" role="status"></p><div id="list"></div>
+<p class="mut">تُحفظ الروابط في متصفحك فقط على هذا الجهاز.</p></div>
+<script>
+var $=function(i){return document.getElementById(i)},KEY='nexo_links_v1',L=[];
+try{L=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(x){L=[]}
+function ok(u){try{var p=new URL(u);return p.protocol==='https:'||p.protocol==='http:'}catch(x){return false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(L))}catch(x){$('e').textContent='تعذّر الحفظ في هذا المتصفح.'}}
+function draw(){var q=$('q').value.trim().toLowerCase(),box=$('list');box.innerHTML='';
+ L.filter(function(x){return ok(x.u)&&(x.t+' '+x.u).toLowerCase().indexOf(q)>-1}).forEach(function(x){
+  var c=document.createElement('div');c.className='card';
+  var a=document.createElement('a');a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.t;a.style.fontWeight='700';
+  var h=document.createElement('div');h.className='mut';h.dir='ltr';h.textContent=new URL(x.u).hostname;
+  var d=document.createElement('button');d.className='alt';d.textContent='حذف';d.onclick=function(){L=L.filter(function(y){return y.id!==x.id});save();draw()};
+  c.append(a,h,d);box.appendChild(c)});
+ if(!box.children.length)box.innerHTML='<p class="mut">لا توجد روابط بعد.</p>'}
+$('add').onclick=function(){var t=$('t').value.trim(),u=$('u').value.trim();
+ if(u&&!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;
+ if(!t||!ok(u)){$('e').textContent='اكتب عنوانًا ورابطًا صحيحًا (http أو https).';return}
+ L.unshift({id:Date.now(),t:t,u:u});save();$('t').value='';$('u').value='';$('e').textContent='';draw()};
+$('q').oninput=draw;draw();
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حاسبة العمر | Nexo</title><link rel="stylesheet" href="nexo-tools.css"></head>
+<body><div class="wrap"><a class="back" href="../">← المعرض</a><h1>🎂 حاسبة العمر</h1>
+<div class="card"><label for="d">تاريخ الميلاد</label><input id="d" type="date"><p></p><button id="go">احسب</button></div>
+<div id="out"></div><p class="mut" id="e" role="status"></p></div>
+<script>
+var $=function(i){return document.getElementById(i)};
+$('go').onclick=function(){
+ var v=$('d').value,e=$('e'),o=$('out');o.innerHTML='';e.textContent='';
+ if(!v){e.textContent='اختر تاريخ الميلاد.';return}
+ var b=new Date(v+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);
+ if(b>t){e.textContent='التاريخ في المستقبل.';return}
+ var y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();
+ if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}
+ if(m<0){y--;m+=12}
+ var days=Math.round((t-b)/864e5);
+ var n=new Date(t.getFullYear(),b.getMonth(),b.getDate());if(n<t)n.setFullYear(t.getFullYear()+1);
+ var left=Math.round((n-t)/864e5);
+ [['العمر',y+' سنة، '+m+' شهر، '+d+' يوم'],['إجمالي الأيام',days.toLocaleString('en')],['بالأسابيع تقريبًا',Math.floor(days/7).toLocaleString('en')],['ميلادك القادم بعد',left===0?'اليوم 🎉':left+' يوم']].forEach(function(x){
+  var c=document.createElement('div');c.className='card';
+  var a=document.createElement('div');a.className='mut';a.textContent=x[0];
+  var z=document.createElement('div');z.className='big';z.textContent=x[1];
+  c.append(a,z);o.appendChild(c)});
+};
+</script></body></html>

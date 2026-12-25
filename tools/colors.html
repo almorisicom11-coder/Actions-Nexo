@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مولّد الألوان | Nexo</title><link rel="stylesheet" href="nexo-tools.css">
+<style>.pal{display:grid;gap:8px;margin:12px 0}.sw{border-radius:12px;padding:6px;display:flex;justify-content:space-between;align-items:center;direction:ltr}.sw button{background:transparent;color:inherit;font-family:ui-monospace,Menlo,monospace;font-size:18px;padding:14px}.sw .lock{background:rgba(255,255,255,.35);font-size:14px;padding:6px 12px;font-family:inherit}</style></head>
+<body><div class="wrap"><a class="back" href="../">← المعرض</a><h1>🎨 مولّد الألوان</h1>
+<div id="pal" class="pal"></div>
+<button id="gen">ولّد ألوانًا جديدة</button>
+<p class="mut">اضغط على الكود لنسخه، وعلى «ثبّت» لتحتفظ باللون.</p><p id="e" role="status"></p></div>
+<script>
+var $=function(i){return document.getElementById(i)},cols=[];
+function hsl(h,s,l){s/=100;l/=100;var a=s*Math.min(l,1-l),f=function(n){var k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,Math.min(9-k,1)))};return '#'+[f(0),f(8),f(4)].map(function(x){return Math.round(x*255).toString(16).padStart(2,'0')}).join('').toUpperCase()}
+function ink(h){var r=parseInt(h.substr(1,2),16),g=parseInt(h.substr(3,2),16),b=parseInt(h.substr(5,2),16);return (r*299+g*587+b*114)/1000>150?'#111':'#fff'}
+function gen(){var base=Math.random()*360;for(var i=0;i<5;i++){if(cols[i]&&cols[i].lock)continue;cols[i]={hex:hsl((base+i*(20+Math.random()*40))%360,45+Math.random()*35,35+Math.random()*45),lock:false}}draw()}
+function draw(){var p=$('pal');p.innerHTML='';cols.forEach(function(c){
+ var r=document.createElement('div');r.className='sw';r.style.background=c.hex;r.style.color=ink(c.hex);
+ var b=document.createElement('button');b.textContent=c.hex;b.setAttribute('aria-label','انسخ '+c.hex);
+ b.onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(c.hex).then(function(){$('e').textContent='تم نسخ '+c.hex},function(){$('e').textContent=c.hex+' — انسخه يدويًا'})}else{$('e').textContent=c.hex+' — انسخه يدويًا'}};
+ var l=document.createElement('button');l.className='lock';l.textContent=c.lock?'مثبّت ✓':'ثبّت';l.onclick=function(){c.lock=!c.lock;draw()};
+ r.append(b,l);p.appendChild(r)})}
+$('gen').onclick=gen;gen();
+</script></body></html>

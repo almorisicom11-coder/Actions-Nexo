@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لعبة الذاكرة | Nexo</title><link rel="stylesheet" href="nexo-tools.css">
+<style>.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.c{aspect-ratio:1;font-size:32px;padding:0;border-radius:12px}.c.on{background:var(--card);color:var(--ink);border:1px solid var(--line)}</style></head>
+<body><div class="wrap"><a class="back" href="../">← المعرض</a><h1>🧠 لعبة الذاكرة</h1>
+<p>المحاولات: <b id="m">0</b></p><div class="g" id="g"></div><p class="big" id="w" role="status"></p><button id="r" class="alt">ابدأ من جديد</button></div>
+<script>
+var $=function(i){return document.getElementById(i)},E=['🌹','🌙','⭐','🔥','🌊','🍀','🎈','🪁'],a,first,lock,moves,done;
+function start(){a=E.concat(E).sort(function(){return Math.random()-.5});first=null;lock=false;moves=0;done=0;$('m').textContent='0';$('w').textContent='';
+ var g=$('g');g.innerHTML='';a.forEach(function(s,i){var b=document.createElement('button');b.className='c';b.setAttribute('aria-label','بطاقة '+(i+1));b.onclick=function(){flip(b,i)};g.appendChild(b)})}
+function flip(b,i){if(lock||b.classList.contains('on'))return;b.classList.add('on');b.textContent=a[i];
+ if(first===null){first={b:b,i:i};return}
+ moves++;$('m').textContent=moves;var f=first;first=null;
+ if(a[f.i]===a[i]){done++;if(done===8)$('w').textContent='أحسنت! أنهيتها في '+moves+' محاولة 🎉'}
+ else{lock=true;setTimeout(function(){b.classList.remove('on');b.textContent='';f.b.classList.remove('on');f.b.textContent='';lock=false},800)}}
+$('r').onclick=start;start();
+</script></body></html>
