@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مؤقّت التركيز | Nexo</title><link rel="stylesheet" href="nexo-tools.css">
+<style>.tm{font-size:64px;font-weight:700;text-align:center;direction:ltr;color:var(--acc);margin:12px 0}.row2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.row2 button[aria-pressed="true"]{background:var(--acc);color:var(--on)}</style></head>
+<body><div class="wrap"><a class="back" href="../">← المعرض</a><h1>⏱️ مؤقّت التركيز</h1>
+<div class="card"><div class="row2"><button class="alt" data-m="w">تركيز 25</button><button class="alt" data-m="s">راحة 5</button><button class="alt" data-m="l">راحة طويلة 15</button></div>
+<div class="tm" id="tm" role="timer">25:00</div>
+<div class="row2"><button id="go">ابدأ</button><button id="rs" class="alt">إعادة</button></div>
+<p class="mut" id="e" role="status" style="text-align:center"></p></div></div>
+<script>
+var $=function(i){return document.getElementById(i)},M={w:25,s:5,l:15},mode='w',left=1500,end=0,t=null,done=0;
+function show(){var m=Math.floor(left/60),s=left%60,x=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;$('tm').textContent=x;document.title=x+' | Nexo'}
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(function(){o.stop();a.close()},400)}catch(x){}}
+function stop(){clearInterval(t);t=null;$('go').textContent='ابدأ'}
+function tick(){left=Math.max(0,Math.round((end-Date.now())/1000));show();if(left===0){stop();if(mode==='w')done++;$('e').textContent='انتهى الوقت! جلسات التركيز المكتملة: '+done;beep()}}
+function start(){if(t)return;if(left===0)left=M[mode]*60;$('e').textContent='';end=Date.now()+left*1000;t=setInterval(tick,250);$('go').textContent='إيقاف مؤقت'}
+function setMode(m){stop();mode=m;left=M[m]*60;show();Array.prototype.forEach.call(document.querySelectorAll('[data-m]'),function(b){b.setAttribute('aria-pressed',b.dataset.m===m)})}
+Array.prototype.forEach.call(document.querySelectorAll('[data-m]'),function(b){b.onclick=function(){setMode(b.dataset.m)}});
+$('go').onclick=function(){t?stop():start()};
+$('rs').onclick=function(){setMode(mode);$('e').textContent=''};
+setMode('w');
+</script></body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مستكشف هيكل المشاريع | Nexo</title><link rel="stylesheet" href="nexo-tools.css">
+<style>details{margin:2px 0 2px 0;padding-right:14px;border-right:1px solid var(--line)}summary{cursor:pointer;font-weight:700}.fl{padding-right:14px;direction:ltr;text-align:left;color:var(--mut)}.tree{direction:ltr;text-align:left}.row2{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}</style></head>
+<body><div class="wrap"><a class="back" href="../">← المعرض</a><h1>📂 مستكشف هيكل المشاريع</h1>
+<div class="card"><label for="f">اختر مجلد مشروعك</label><input id="f" type="file" webkitdirectory multiple>
+<p class="mut">لا تُقرأ محتويات الملفات، فقط أسماؤها وأحجامها، وكل شيء يتم في متصفحك. قد لا تدعم بعض متصفحات الجوال اختيار المجلدات.</p></div>
+<p class="mut" id="e" role="status"></p><div id="sum" class="big"></div>
+<div class="row2" id="act" style="display:none"><button id="cp" class="alt">نسخ الشجرة كنص</button></div><div class="tree" id="tr"></div></div>
+<script>
+var $=function(i){return document.getElementById(i)},root=null,LIM=5000;
+function node(){return{d:new Map(),f:[]}}
+function kb(n){return n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'}
+function cnt(n){var c=n.f.length;n.d.forEach(function(v){c+=cnt(v)});return c}
+function draw(n,box){Array.from(n.d.keys()).sort().forEach(function(k){var v=n.d.get(k),d=document.createElement('details'),s=document.createElement('summary');s.textContent='📁 '+k+' ('+cnt(v)+')';d.appendChild(s);draw(v,d);box.appendChild(d)});
+ n.f.sort(function(a,b){return a.n<b.n?-1:1}).forEach(function(x){var r=document.createElement('div');r.className='fl';r.textContent='📄 '+x.n+'  ·  '+kb(x.s);box.appendChild(r)})}
+function txt(n,pre,out){var ks=Array.from(n.d.keys()).sort(),fs=n.f.map(function(x){return x.n}).sort(),all=ks.map(function(k){return[k,1]}).concat(fs.map(function(k){return[k,0]}));
+ all.forEach(function(it,i){var last=i===all.length-1;out.push(pre+(last?'└── ':'├── ')+it[0]+(it[1]?'/':''));if(it[1])txt(n.d.get(it[0]),pre+(last?'    ':'│   '),out)})}
+$('f').onchange=function(){var fl=Array.prototype.slice.call(this.files);$('e').textContent='';$('tr').innerHTML='';
+ if(!fl.length)return;if(fl.length>LIM){$('e').textContent='المجلد كبير (أكثر من '+LIM+' ملف). اختر مجلداً أصغر.';return}
+ root=node();var size=0,dirs=0;
+ fl.forEach(function(f){var parts=(f.webkitRelativePath||f.name).split('/'),n=root;parts.slice(0,-1).forEach(function(p,i){if(i===0)return;if(!n.d.has(p)){n.d.set(p,node());dirs++}n=n.d.get(p)});n.f.push({n:parts[parts.length-1],s:f.size});size+=f.size});
+ var top=(fl[0].webkitRelativePath||'').split('/')[0]||'المجلد';
+ $('sum').textContent=top+': '+fl.length+' ملف، '+dirs+' مجلد، '+kb(size);
+ draw(root,$('tr'));$('act').style.display='flex';root.top=top};
+$('cp').onclick=function(){if(!root)return;var out=[root.top+'/'];txt(root,'',out);var t=out.join('\n');
+ if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){$('e').textContent='تم النسخ.'},function(){$('e').textContent='تعذّر النسخ.'})}else{$('e').textContent='النسخ غير متاح في هذا المتصفح.'}};
+</script></body></html>

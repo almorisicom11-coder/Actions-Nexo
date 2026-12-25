@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>خمّن الرقم | Nexo</title><link rel="stylesheet" href="nexo-tools.css">
+<style>.row2{display:flex;gap:8px}.row2 input{flex:1}</style></head>
+<body><div class="wrap"><a class="back" href="../">← المعرض</a><h1>🎯 خمّن الرقم</h1>
+<p>فكّرت في رقم من 1 إلى 100. لديك 7 محاولات لتخمينه.</p>
+<div class="card"><div class="row2"><input id="n" type="number" min="1" max="100" inputmode="numeric" aria-label="تخمينك"><button id="go">جرّب</button></div><p class="big" id="msg" role="status"></p><p class="mut" id="info"></p><button id="rs" class="alt">لعبة جديدة</button></div></div>
+<script>
+var $=function(i){return document.getElementById(i)},KEY='nexo_guess_best',sec,left,over,hist;
+function best(){try{return parseInt(localStorage.getItem(KEY),10)||0}catch(x){return 0}}
+function info(){var b=best();$('info').textContent='المحاولات المتبقية: '+left+(hist.length?' · تخميناتك: '+hist.join('، '):'')+(b?' · أفضل نتيجة: '+b+' محاولة':'')}
+function start(){sec=1+Math.floor(Math.random()*100);left=7;over=false;hist=[];$('msg').textContent='';$('n').value='';info();$('n').focus()}
+$('go').onclick=function(){if(over)return;var v=parseInt($('n').value,10);
+ if(!(v>=1&&v<=100)){$('msg').textContent='اكتب رقمًا من 1 إلى 100.';return}
+ left--;hist.push(v);
+ if(v===sec){over=true;var used=7-left;$('msg').textContent='أحسنت! الرقم '+sec+' بعد '+used+' محاولة 🎉';var b=best();if(!b||used<b){try{localStorage.setItem(KEY,String(used))}catch(x){}}}
+ else if(left===0){over=true;$('msg').textContent='انتهت المحاولات. الرقم كان '+sec+'.'}
+ else{$('msg').textContent=v<sec?'أكبر من '+v+' ⬆️':'أصغر من '+v+' ⬇️'}
+ $('n').value='';info()};
+$('n').onkeydown=function(e){if(e.key==='Enter')$('go').click()};
+$('rs').onclick=start;start();
+</script></body></html>
